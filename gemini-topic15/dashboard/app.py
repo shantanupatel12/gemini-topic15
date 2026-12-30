@@ -23,7 +23,7 @@ from gemini_agent.tracing import scrub
 
 app = FastAPI(title="Gemini Topic 15 dashboard", docs_url=None, redoc_url=None)
 # Localhost only: this also stops other sites reaching it through DNS rebinding.
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver", os.environ.get("RENDER_EXTERNAL_HOSTNAME", "")])
 LOCK = threading.Lock()
 
 
