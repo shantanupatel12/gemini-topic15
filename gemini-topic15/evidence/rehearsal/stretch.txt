@@ -1,0 +1,38 @@
+LOG
+[stretch] [rehearsal] agent_run: planner=rule-based (no model) actions=['get_order_status'] completed=False
+[stretch] [rehearsal] model_request: tool-loop hop 1/5: model=gemini-3.5-flash-lite attempt=1/4
+[stretch] [rehearsal] model_response: tool-loop hop 1/5: 2.3 ms, 40 in / 20 out tokens
+[stretch] [rehearsal] tool_call: get_order_status({'order_id': 'A100'}) -> {'result': {'status': 'shipped', 'message': 'Your parcel left the warehouse on Monday'}}
+[stretch] [rehearsal] model_request: tool-loop hop 2/5: model=gemini-3.5-flash-lite attempt=1/4
+[stretch] [rehearsal] model_response: tool-loop hop 2/5: 2.6 ms, 40 in / 20 out tokens
+[stretch] [rehearsal] tool_call: word_count({'text': 'Your parcel left the warehouse on Monday'}) -> {'result': {'count': 7}}
+[stretch] [rehearsal] model_request: tool-loop hop 3/5: model=gemini-3.5-flash-lite attempt=1/4
+[stretch] [rehearsal] model_response: tool-loop hop 3/5: 2.6 ms, 40 in / 20 out tokens
+[stretch] [rehearsal] agent_run: planner=gemini actions=['get_order_status', 'word_count'] completed=True
+
+RESULT
+{
+  "task": "stretch",
+  "mode": "rehearsal",
+  "passed": true,
+  "goal": "Use the tools: check order A100, then tell me how many words its status message has.",
+  "behaviour_changed": true,
+  "runs": {
+    "rule-based (no model)": {
+      "completed": false,
+      "answer": "Order record: {'result': {'status': 'shipped', 'message': 'Your parcel left the warehouse on Monday'}}",
+      "actions": [
+        "get_order_status"
+      ]
+    },
+    "gemini": {
+      "completed": true,
+      "answer": "Tool results: get_order_status = {\"result\": {\"status\": \"shipped\", \"message\": \"Your parcel left the warehouse on Monday\"}}; word_count = {\"result\": {\"count\": 7}}",
+      "actions": [
+        "get_order_status",
+        "word_count"
+      ]
+    }
+  },
+  "trace_id": "20261230T071244_stretch_59fd58"
+}

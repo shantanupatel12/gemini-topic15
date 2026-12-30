@@ -1,0 +1,75 @@
+LOG
+
+--- step_limit ---
+[guardrail-step_limit] [rehearsal] model_request: tool-loop hop 1/2: model=gemini-3.5-flash-lite attempt=1/4
+[guardrail-step_limit] [rehearsal] model_response: tool-loop hop 1/2: 3.5 ms, 40 in / 20 out tokens
+[guardrail-step_limit] [rehearsal] tool_call: word_count({'text': 'a b'}) -> {'result': {'count': 2}}
+[guardrail-step_limit] [rehearsal] model_request: tool-loop hop 2/2: model=gemini-3.5-flash-lite attempt=1/4
+[guardrail-step_limit] [rehearsal] model_response: tool-loop hop 2/2: 3.9 ms, 40 in / 20 out tokens
+[guardrail-step_limit] [rehearsal] tool_call: word_count({'text': 'a b'}) -> {'result': {'count': 2}}
+[guardrail-step_limit] [rehearsal] step_limit: STEP LIMIT reached: max_hops=2; loop stopped.
+--- timeout ---
+[guardrail-timeout] [rehearsal] model_request: generate: model=gemini-3.5-flash-lite attempt=1/2
+[guardrail-timeout] [rehearsal] timeout: TIMEOUT fired after 0.3s (ReadTimeout)
+[guardrail-timeout] [rehearsal] retry: RETRY 1/1 in 0.05s after TIMEOUT fired after 0.3s (ReadTimeout)
+[guardrail-timeout] [rehearsal] model_request: generate: model=gemini-3.5-flash-lite attempt=2/2
+[guardrail-timeout] [rehearsal] timeout: TIMEOUT fired after 0.3s (ReadTimeout)
+[guardrail-timeout] [rehearsal] retry_exhausted: RETRY CAP reached (2 attempts): TIMEOUT fired after 0.3s (ReadTimeout)
+--- retry ---
+[guardrail-retry] [rehearsal] model_request: generate: model=gemini-3.5-flash-lite attempt=1/4
+[guardrail-retry] [rehearsal] model_error: HTTP 503 UNAVAILABLE: injected fault
+[guardrail-retry] [rehearsal] retry: RETRY 1/3 in 0.05s after HTTP 503 UNAVAILABLE: injected fault
+[guardrail-retry] [rehearsal] model_request: generate: model=gemini-3.5-flash-lite attempt=2/4
+[guardrail-retry] [rehearsal] model_error: HTTP 429 UNAVAILABLE: injected fault
+[guardrail-retry] [rehearsal] retry: RETRY 2/3 in 0.11s after HTTP 429 UNAVAILABLE: injected fault
+[guardrail-retry] [rehearsal] model_request: generate: model=gemini-3.5-flash-lite attempt=3/4
+[guardrail-retry] [rehearsal] model_response: generate: 2.7 ms, 40 in / 20 out tokens
+--- token_budget ---
+[guardrail-token_budget] [rehearsal] budget_rejected: BUDGET REJECTED: estimated input 3338 (limit 100), projected run total 4362 (limit 40000). Request not sent.
+--- validation ---
+[guardrail-validation] [rehearsal] model_request: quarantine demo: model=gemini-3.5-flash-lite attempt=1/4
+[guardrail-validation] [rehearsal] model_response: quarantine demo: 2.4 ms, 40 in / 20 out tokens
+[guardrail-validation] [rehearsal] quarantine: model output quarantined: schema validation failed at ['customer_name']: String should have at least 1 character
+
+RESULT
+{
+  "task": "guardrails",
+  "passed": true,
+  "demos": [
+    {
+      "control": "step_limit",
+      "mode": "rehearsal",
+      "fired": true,
+      "detail": "STEP LIMIT reached: max_hops=2; loop stopped.",
+      "trace_id": "20261230T071245_guardrail-step_limit_c729d3"
+    },
+    {
+      "control": "timeout",
+      "mode": "rehearsal",
+      "fired": true,
+      "detail": "GeminiCallError: gave up after 2 attempts: TIMEOUT fired after 0.3s (ReadTimeout)",
+      "trace_id": "20261230T071245_guardrail-timeout_c378ce"
+    },
+    {
+      "control": "retry",
+      "mode": "rehearsal",
+      "fired": true,
+      "detail": "Rehearsal server reply: setup OK.",
+      "trace_id": "20261230T071246_guardrail-retry_99ee71"
+    },
+    {
+      "control": "token_budget",
+      "mode": "rehearsal",
+      "fired": true,
+      "detail": "BudgetExceeded: BUDGET REJECTED: estimated input 3338 (limit 100), projected run total 4362 (limit 40000). Request not sent.",
+      "trace_id": "20261230T071247_guardrail-token_budget_bec89d"
+    },
+    {
+      "control": "validation",
+      "mode": "rehearsal",
+      "fired": true,
+      "detail": "OutputRejected: schema validation failed at ['customer_name']: String should have at least 1 character",
+      "trace_id": "20261230T071247_guardrail-validation_b0d1dd"
+    }
+  ]
+}

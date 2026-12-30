@@ -1,0 +1,45 @@
+LOG
+[task2] [rehearsal] model_request: tool-loop hop 1/5: model=gemini-3.5-flash-lite attempt=1/4
+[task2] [rehearsal] model_response: tool-loop hop 1/5: 4.2 ms, 40 in / 20 out tokens
+[task2] [rehearsal] tool_call: get_order_status({'order_id': 'A100'}) -> {'result': {'status': 'shipped', 'message': 'Your parcel left the warehouse on Monday'}}
+[task2] [rehearsal] model_request: tool-loop hop 2/5: model=gemini-3.5-flash-lite attempt=1/4
+[task2] [rehearsal] model_response: tool-loop hop 2/5: 2.7 ms, 40 in / 20 out tokens
+[task2] [rehearsal] tool_call: word_count({'text': 'Your parcel left the warehouse on Monday'}) -> {'result': {'count': 7}}
+[task2] [rehearsal] model_request: tool-loop hop 3/5: model=gemini-3.5-flash-lite attempt=1/4
+[task2] [rehearsal] model_response: tool-loop hop 3/5: 2.7 ms, 40 in / 20 out tokens
+
+RESULT
+{
+  "task": "task2",
+  "mode": "rehearsal",
+  "passed": true,
+  "status": "ok",
+  "hops": 3,
+  "tool_calls": [
+    {
+      "name": "get_order_status",
+      "args": {
+        "order_id": "A100"
+      },
+      "response": {
+        "result": {
+          "status": "shipped",
+          "message": "Your parcel left the warehouse on Monday"
+        }
+      }
+    },
+    {
+      "name": "word_count",
+      "args": {
+        "text": "Your parcel left the warehouse on Monday"
+      },
+      "response": {
+        "result": {
+          "count": 7
+        }
+      }
+    }
+  ],
+  "answer": "Tool results: get_order_status = {\"result\": {\"status\": \"shipped\", \"message\": \"Your parcel left the warehouse on Monday\"}}; word_count = {\"result\": {\"count\": 7}}",
+  "trace_id": "20261230T071242_task2_ac4d7e"
+}

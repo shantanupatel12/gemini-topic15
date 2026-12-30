@@ -1,0 +1,16 @@
+{
+  "trace_id": "20261230T071247_guardrail-token_budget_bec89d",
+  "task": "guardrail-token_budget",
+  "mode": "rehearsal",
+  "status": "ok",
+  "started": "2026-12-30T07:12:47.481+00:00",
+  "duration_ms": 512.5,
+  "events": [
+    {
+      "ts": "2026-12-30T07:12:47.501+00:00",
+      "type": "budget_rejected",
+      "message": "BUDGET REJECTED: estimated input 3338 (limit 100), projected run total 4362 (limit 40000). Request not sent.",
+      "estimate": 3338
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini Topic 15</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--mute:#5d6b7a;--line:#d8dee6;--accent:#1d5fd1;--ok:#187a3c;--bad:#b3261e;--code:#0f1720;--codeink:#e4ecf5}
+@media(prefers-color-scheme:dark){:root{--bg:#10151b;--card:#19212a;--ink:#e6edf5;--mute:#96a5b5;--line:#2c3845;--accent:#6ea4ff;--ok:#5fd08a;--bad:#ff8a80;--code:#0a0f14}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header,main{max-width:1100px;margin:auto;padding:16px}h1{margin:0;font-size:22px}small,.mute{color:var(--mute)}
+nav,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select,textarea,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 12px}
+button{cursor:pointer}button.on,button.go{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}
+textarea{width:100%;min-height:70px}pre{background:var(--code);color:var(--codeink);padding:12px;border-radius:8px;overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word}
+.banner{border-left:4px solid var(--bad);padding:8px 12px}.pass{color:var(--ok);font-weight:700}.fail{color:var(--bad);font-weight:700}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+tr[data-id]{cursor:pointer}img{max-width:260px;border:1px solid var(--line);border-radius:6px}[hidden]{display:none!important}
+</style></head><body>
+<header><h1>Gemini agent: Topic 15</h1><small id="info"></small>
+<nav style="margin-top:10px" id="tabs"><button data-tab="run" class="on">Run</button><button data-tab="traces">Traces</button><button data-tab="logs">Logs</button><button data-tab="metrics">Metrics</button><button data-tab="tests">Tests</button></nav></header>
+<main>
+<section id="run">
+ <div class="card">
+  <div class="row"><select id="task" aria-label="Task"></select>
+   <select id="mode" aria-label="Mode"><option value="rehearsal">Rehearsal (offline fake server)</option><option value="live">Live Gemini API</option></select>
+   <button class="go" id="go">Run</button></div>
+  <p id="help" class="mute"></p>
+  <p id="warn" class="banner">Rehearsal replies are scripted by a local server, not produced by Gemini.</p>
+  <textarea id="text" placeholder="Optional: your own input. Leave empty for the default."></textarea>
+  <div id="imagebox" hidden><p class="mute">Choose an image (PNG, JPEG or WEBP, live mode), or leave empty to use this sample:</p><img src="/sample.png" alt="Sample receipt"><br><input type="file" id="image" accept="image/png,image/jpeg,image/webp"></div>
+ </div>
+ <div class="card" id="out" hidden><div id="verdict"></div><h3>Result</h3><pre id="result"></pre><h3>Log</h3><pre id="runlog"></pre></div>
+</section>
+<section id="traces" hidden><div class="card scroll"><table id="tracetable"></table></div><div class="card"><pre id="tracebody">Select a trace to see every model and tool call.</pre></div></section>
+<section id="logs" hidden><div class="card"><button id="reload">Refresh</button><pre id="logbody"></pre></div></section>
+<section id="metrics" hidden><div class="card scroll"><table id="metrictable"></table><p class="mute">Cost is estimated from token counts. Rehearsal numbers are synthetic.</p></div></section>
+<section id="tests" hidden><div class="card"><button class="go" id="runtests">Run pytest</button> <span id="testverdict"></span><pre id="testout">Tests use the local fake server.</pre></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const HELP={task1:"SDK setup: one guarded call. Input: a prompt.",task2:"Function declarations: tool loop. Input: a goal.",task3:"Response schema: support ticket. Input: a customer message.",task4:"Multimodal: receipt fields from an image.",task5:"Safety settings: a blocked reply handled. Input: a prompt.",stretch:"Same goal with and without Gemini. Input: a goal.",guardrails:"Triggers step limit, timeout, retry, budget and validation. Retry and validation always use injected faults."};
+async function api(url,body){
+ const r=await fetch(url,body?{method:"POST",headers:{"Content-Type":"application/json","X-Dashboard":"1"},body:JSON.stringify(body)}:{});
+ const d=await r.json().catch(()=>({detail:r.statusText}));
+ if(!r.ok)throw new Error(typeof d.detail==="string"?d.detail:JSON.stringify(d.detail));return d}
+function table(el,rows,cols){el.textContent="";if(!rows.length){el.insertRow().insertCell().textContent="Nothing yet. Run a task first.";return}
+ const h=el.createTHead().insertRow();cols.forEach(c=>{const th=document.createElement("th");th.textContent=c;h.append(th)});
+ const b=el.createTBody();rows.forEach(row=>{const tr=b.insertRow();if(row.trace_id)tr.dataset.id=row.trace_id;cols.forEach(c=>tr.insertCell().textContent=row[c]??"-")})}
+const loaders={
+ traces:async()=>table($("tracetable"),await api("/api/traces"),["trace_id","task","mode","status","duration_ms"]),
+ logs:async()=>{$("logbody").textContent=(await api("/api/logs")).lines.join("\n")||"No log lines yet."},
+ metrics:async()=>{const m=await api("/api/metrics");table($("metrictable"),m,Object.keys(m[0]||{}))}};
+$("tabs").onclick=e=>{const t=e.target.dataset.tab;if(!t)return;
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+ document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==t);loaders[t]?.().catch(err=>alert(err.message))};
+$("reload").onclick=()=>loaders.logs();
+$("tracetable").onclick=async e=>{const id=e.target.closest("tr[data-id]")?.dataset.id;if(id)$("tracebody").textContent=JSON.stringify(await api("/api/traces/"+id),null,2)};
+function sync(){const t=$("task").value;$("help").textContent=HELP[t];$("imagebox").hidden=t!=="task4";$("text").hidden=t==="task4"||t==="guardrails";$("warn").hidden=$("mode").value!=="rehearsal"}
+$("task").onchange=$("mode").onchange=sync;
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(f)});
+$("go").onclick=async()=>{const btn=$("go");btn.disabled=true;btn.textContent="Running...";$("out").hidden=false;$("verdict").textContent="";$("result").textContent="";$("runlog").textContent="";
+ try{const body={task:$("task").value,mode:$("mode").value,text:$("text").hidden?"":$("text").value};
+  const file=$("image").files[0];if(body.task==="task4"&&file){if(file.size>4*1024*1024)throw new Error("Image is larger than 4 MB.");body.image_base64=await b64(file)}
+  const d=await api("/api/run",body);
+  const log=d.demos?d.demos.flatMap(x=>["--- "+x.control+" ---",...x.log]):d.log;
+  delete d.log;d.demos?.forEach(x=>delete x.log);
+  $("verdict").textContent=d.passed?"PASS":"NOT PASSED";$("verdict").className=d.passed?"pass":"fail";
+  $("result").textContent=JSON.stringify(d,null,2);$("runlog").textContent=log.join("\n")}
+ catch(err){$("verdict").textContent="Run failed: "+err.message;$("verdict").className="fail"}
+ finally{btn.disabled=false;btn.textContent="Run"}};
+$("runtests").onclick=async()=>{const b=$("runtests");b.disabled=true;$("testout").textContent="Running, about 30 seconds...";$("testverdict").textContent="";
+ try{const d=await api("/api/tests",{});$("testout").textContent=d.output;$("testverdict").textContent=d.passed?"PASS":"FAIL";$("testverdict").className=d.passed?"pass":"fail"}
+ catch(err){$("testout").textContent=err.message}finally{b.disabled=false}};
+api("/api/status").then(s=>{$("info").textContent=`Model ${s.model}. API key ${s.key_present?"found in environment":"not set (rehearsal only)"}.`;
+ s.tasks.forEach(t=>$("task").add(new Option(t,t)));if(s.key_present)$("mode").value="live";sync()});
+</script></body></html>

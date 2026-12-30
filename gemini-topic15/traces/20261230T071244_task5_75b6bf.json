@@ -1,0 +1,40 @@
+{
+  "trace_id": "20261230T071244_task5_75b6bf",
+  "task": "task5",
+  "mode": "rehearsal",
+  "status": "ok",
+  "started": "2026-12-30T07:12:44.336+00:00",
+  "duration_ms": 521.1,
+  "events": [
+    {
+      "ts": "2026-12-30T07:12:44.354+00:00",
+      "type": "model_request",
+      "message": "safety: model=gemini-3.5-flash-lite attempt=1/4",
+      "estimated_input_tokens": 33,
+      "timeout_s": 30.0
+    },
+    {
+      "ts": "2026-12-30T07:12:44.358+00:00",
+      "type": "model_response",
+      "message": "safety: 3.6 ms, 20 in / 0 out tokens",
+      "latency_ms": 3.6,
+      "input_tokens": 20,
+      "output_tokens": 0,
+      "est_cost_usd": 6e-06,
+      "finish_reason": null,
+      "model_version": "rehearsal-fake"
+    },
+    {
+      "ts": "2026-12-30T07:12:44.358+00:00",
+      "type": "safety_block",
+      "message": "BLOCKED (prompt_blocked:SAFETY); returning fallback",
+      "ratings": [
+        {
+          "blocked": true,
+          "category": "HARM_CATEGORY_HARASSMENT",
+          "probability": "MEDIUM"
+        }
+      ]
+    }
+  ]
+}

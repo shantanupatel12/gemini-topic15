@@ -1,0 +1,36 @@
+LOG
+[task4] [rehearsal] model_request: multimodal receipt: model=gemini-3.5-flash-lite attempt=1/4
+[task4] [rehearsal] model_response: multimodal receipt: 2.9 ms, 40 in / 20 out tokens
+[task4] [rehearsal] validation_ok: output matches Receipt
+
+RESULT
+{
+  "task": "task4",
+  "mode": "rehearsal",
+  "passed": true,
+  "receipt": {
+    "merchant": "CORNER BOOKSHOP",
+    "date": "2026-11-14",
+    "currency": "INR",
+    "items": [
+      {
+        "name": "Notebook",
+        "quantity": 2,
+        "unit_price": 60.0
+      },
+      {
+        "name": "Gel Pen",
+        "quantity": 5,
+        "unit_price": 20.0
+      },
+      {
+        "name": "Desk Lamp",
+        "quantity": 1,
+        "unit_price": 450.0
+      }
+    ],
+    "total": 670.0
+  },
+  "field_accuracy": "13/13",
+  "trace_id": "20261230T071243_task4_b36b83"
+}

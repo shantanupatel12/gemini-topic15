@@ -1,0 +1,13 @@
+LOG
+[task1] [rehearsal] model_request: generate: model=gemini-3.5-flash-lite attempt=1/4
+[task1] [rehearsal] model_response: generate: 16.7 ms, 40 in / 20 out tokens
+
+RESULT
+{
+  "task": "task1",
+  "mode": "rehearsal",
+  "passed": true,
+  "model": "gemini-3.5-flash-lite",
+  "answer": "Rehearsal server reply: setup OK.",
+  "trace_id": "20261230T071242_task1_511ffd"
+}

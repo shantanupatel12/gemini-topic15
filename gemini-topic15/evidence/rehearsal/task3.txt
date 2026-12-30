@@ -1,0 +1,21 @@
+LOG
+[task3] [rehearsal] model_request: support ticket: model=gemini-3.5-flash-lite attempt=1/4
+[task3] [rehearsal] model_response: support ticket: 4.1 ms, 40 in / 20 out tokens
+[task3] [rehearsal] validation_ok: output matches SupportTicket
+
+RESULT
+{
+  "task": "task3",
+  "mode": "rehearsal",
+  "passed": true,
+  "input": "Hi, I am Asha. My order B200 has not arrived after two weeks and I want a refund as soon as possible.",
+  "ticket": {
+    "customer_name": "Asha",
+    "order_id": "B200",
+    "category": "shipping",
+    "priority": "high",
+    "summary": "Customer reports a problem with their order.",
+    "refund_requested": true
+  },
+  "trace_id": "20261230T071243_task3_5ed0c5"
+}

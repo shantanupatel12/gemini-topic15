@@ -1,0 +1,93 @@
+{
+  "trace_id": "20261230T071242_task2_ac4d7e",
+  "task": "task2",
+  "mode": "rehearsal",
+  "status": "ok",
+  "started": "2026-12-30T07:12:42.729+00:00",
+  "duration_ms": 548.6,
+  "events": [
+    {
+      "ts": "2026-12-30T07:12:42.764+00:00",
+      "type": "model_request",
+      "message": "tool-loop hop 1/5: model=gemini-3.5-flash-lite attempt=1/4",
+      "estimated_input_tokens": 382,
+      "timeout_s": 30.0
+    },
+    {
+      "ts": "2026-12-30T07:12:42.768+00:00",
+      "type": "model_response",
+      "message": "tool-loop hop 1/5: 4.2 ms, 40 in / 20 out tokens",
+      "latency_ms": 4.2,
+      "input_tokens": 40,
+      "output_tokens": 20,
+      "est_cost_usd": 6.2e-05,
+      "finish_reason": "STOP",
+      "model_version": "rehearsal-fake"
+    },
+    {
+      "ts": "2026-12-30T07:12:42.768+00:00",
+      "type": "tool_call",
+      "message": "get_order_status({'order_id': 'A100'}) -> {'result': {'status': 'shipped', 'message': 'Your parcel left the warehouse on Monday'}}",
+      "tool": "get_order_status",
+      "args": {
+        "order_id": "A100"
+      },
+      "result": {
+        "result": {
+          "status": "shipped",
+          "message": "Your parcel left the warehouse on Monday"
+        }
+      }
+    },
+    {
+      "ts": "2026-12-30T07:12:42.771+00:00",
+      "type": "model_request",
+      "message": "tool-loop hop 2/5: model=gemini-3.5-flash-lite attempt=1/4",
+      "estimated_input_tokens": 487,
+      "timeout_s": 30.0
+    },
+    {
+      "ts": "2026-12-30T07:12:42.774+00:00",
+      "type": "model_response",
+      "message": "tool-loop hop 2/5: 2.7 ms, 40 in / 20 out tokens",
+      "latency_ms": 2.7,
+      "input_tokens": 40,
+      "output_tokens": 20,
+      "est_cost_usd": 6.2e-05,
+      "finish_reason": "STOP",
+      "model_version": "rehearsal-fake"
+    },
+    {
+      "ts": "2026-12-30T07:12:42.774+00:00",
+      "type": "tool_call",
+      "message": "word_count({'text': 'Your parcel left the warehouse on Monday'}) -> {'result': {'count': 7}}",
+      "tool": "word_count",
+      "args": {
+        "text": "Your parcel left the warehouse on Monday"
+      },
+      "result": {
+        "result": {
+          "count": 7
+        }
+      }
+    },
+    {
+      "ts": "2026-12-30T07:12:42.774+00:00",
+      "type": "model_request",
+      "message": "tool-loop hop 3/5: model=gemini-3.5-flash-lite attempt=1/4",
+      "estimated_input_tokens": 577,
+      "timeout_s": 30.0
+    },
+    {
+      "ts": "2026-12-30T07:12:42.777+00:00",
+      "type": "model_response",
+      "message": "tool-loop hop 3/5: 2.7 ms, 40 in / 20 out tokens",
+      "latency_ms": 2.7,
+      "input_tokens": 40,
+      "output_tokens": 20,
+      "est_cost_usd": 6.2e-05,
+      "finish_reason": "STOP",
+      "model_version": "rehearsal-fake"
+    }
+  ]
+}

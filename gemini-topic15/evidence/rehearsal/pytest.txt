@@ -1,0 +1,56 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /tmp/venv/bin/python
+rootdir: /home/claude/gemini-topic15
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.17.0
+collecting ... collected 46 items
+
+tests/test_dashboard_and_secrets.py::test_run_and_read_trace PASSED      [  2%]
+tests/test_dashboard_and_secrets.py::test_failure_cross_site_post_and_bad_input_rejected PASSED [  4%]
+tests/test_dashboard_and_secrets.py::test_secret_scan_success_and_failure PASSED [  6%]
+tests/test_guardrails.py::test_backoff_is_exponential_and_capped PASSED  [  8%]
+tests/test_guardrails.py::test_retry_recovers_from_transient_errors PASSED [ 10%]
+tests/test_guardrails.py::test_retry_is_capped PASSED                    [ 13%]
+tests/test_guardrails.py::test_permanent_error_is_not_retried PASSED     [ 15%]
+tests/test_guardrails.py::test_timeout_fires_and_is_retried PASSED       [ 17%]
+tests/test_guardrails.py::test_budget_rejects_before_sending[changes0] PASSED [ 19%]
+tests/test_guardrails.py::test_budget_rejects_before_sending[changes1] PASSED [ 21%]
+tests/test_guardrails.py::test_all_guardrail_demos_fire PASSED           [ 23%]
+tests/test_stretch_and_live.py::test_stretch_changes_behaviour PASSED    [ 26%]
+tests/test_stretch_and_live.py::test_stretch_failure_is_contained PASSED [ 28%]
+tests/test_stretch_and_live.py::test_empty_goal PASSED                   [ 30%]
+tests/test_stretch_and_live.py::test_live[task1] SKIPPED (live test:...) [ 32%]
+tests/test_stretch_and_live.py::test_live[task2] SKIPPED (live test:...) [ 34%]
+tests/test_stretch_and_live.py::test_live[task3] SKIPPED (live test:...) [ 36%]
+tests/test_stretch_and_live.py::test_live[task4] SKIPPED (live test:...) [ 39%]
+tests/test_task1_setup.py::test_success_client_answers PASSED            [ 41%]
+tests/test_task1_setup.py::test_failure_missing_key PASSED               [ 43%]
+tests/test_task1_setup.py::test_key_comes_from_env_and_is_never_printed PASSED [ 45%]
+tests/test_task1_setup.py::test_failure_bad_numeric_setting PASSED       [ 47%]
+tests/test_task2_functions.py::test_success_loop_executes_calls_and_returns_ids PASSED [ 50%]
+tests/test_task2_functions.py::test_failure_step_limit PASSED            [ 52%]
+tests/test_task2_functions.py::test_failure_bad_call_is_reported_to_model_not_raised PASSED [ 54%]
+tests/test_task2_functions.py::test_failure_calculator_rejects_unsafe_input[__import__('os')] PASSED [ 56%]
+tests/test_task2_functions.py::test_failure_calculator_rejects_unsafe_input[2**9999] PASSED [ 58%]
+tests/test_task2_functions.py::test_failure_calculator_rejects_unsafe_input[1/0] PASSED [ 60%]
+tests/test_task2_functions.py::test_failure_calculator_rejects_unsafe_input[((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((] PASSED [ 63%]
+tests/test_task2_functions.py::test_calculator_success PASSED            [ 65%]
+tests/test_task3_schema.py::test_success_schema_is_sent_and_output_validated PASSED [ 67%]
+tests/test_task3_schema.py::test_failure_invalid_output_is_quarantined[not json] PASSED [ 69%]
+tests/test_task3_schema.py::test_failure_invalid_output_is_quarantined[raw1] PASSED [ 71%]
+tests/test_task3_schema.py::test_failure_invalid_output_is_quarantined[raw2] PASSED [ 73%]
+tests/test_task3_schema.py::test_failure_invalid_output_is_quarantined[raw3] PASSED [ 76%]
+tests/test_task3_schema.py::test_failure_truncated_output PASSED         [ 78%]
+tests/test_task4_multimodal.py::test_success_image_and_text_are_sent_and_fields_extracted PASSED [ 80%]
+tests/test_task4_multimodal.py::test_failure_invalid_image_is_refused_before_any_call[] PASSED [ 82%]
+tests/test_task4_multimodal.py::test_failure_invalid_image_is_refused_before_any_call[not an image] PASSED [ 84%]
+tests/test_task4_multimodal.py::test_failure_invalid_image_is_refused_before_any_call[data2] PASSED [ 86%]
+tests/test_task4_multimodal.py::test_failure_unsupported_format PASSED   [ 89%]
+tests/test_task4_multimodal.py::test_failure_inconsistent_total_is_quarantined PASSED [ 91%]
+tests/test_task5_safety.py::test_success_benign_prompt_allowed_with_strict_settings PASSED [ 93%]
+tests/test_task5_safety.py::test_failure_blocked_prompt_is_handled PASSED [ 95%]
+tests/test_task5_safety.py::test_failure_blocked_response_hides_partial_text PASSED [ 97%]
+tests/test_task5_safety.py::test_failure_empty_response_is_rejected PASSED [100%]
+
+======================== 42 passed, 4 skipped in 19.46s ========================
